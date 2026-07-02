@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ficha técnica — Bloques Gutenberg · Facultad de Administración de Empresas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --accent:#3f4bd1; --accent-ink:#2c359a; --accent-bg:#eceeff;
+    --static:#1d6fb8; --static-bg:#e5f1fb;
+    --dynamic:#137a5e; --dynamic-bg:#e2f5ef;
+    --hybrid:#7a3fb0; --hybrid-bg:#f3e9fb;
+    --ink:#1c1e22; --ink-2:#4a4e58; --ink-muted:#84899a;
+    --line:#e3e5ea; --line-2:#eceef2;
+    --bg:#f5f6f9; --card:#ffffff; --wf-bg:#fafbfc;
+    --wf-img:#c7cbd4; --wf-img-ink:#8a8f9c; --wf-line:#dfe2e8; --wf-line-2:#c9cdd6;
+    --p-structure:#8a8f9c; --p-attrs:#1d6fb8; --p-inspector:#7a3fb0; --p-edit:#b8791d; --p-save:#137a5e; --p-variant:#c14545;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;}
+  a{color:var(--accent);text-decoration:none;}
+
+  /* layout */
+  .shell{display:flex;min-height:100vh;}
+  .sidebar{width:270px;flex:0 0 270px;background:#181a20;color:#c9cbd3;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;padding:26px 20px 40px;}
+  .sidebar .brand{color:#fff;font-size:15px;font-weight:700;margin-bottom:2px;}
+  .sidebar .brand-sub{color:#8b8fa0;font-size:11.5px;margin-bottom:22px;}
+  .sidebar h5{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#6f7386;margin:20px 0 8px;font-weight:700;}
+  .sidebar ul{list-style:none;margin:0;padding:0;}
+  .sidebar li a{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;color:#c9cbd3;font-size:12.8px;}
+  .sidebar li a:hover{background:#25272f;color:#fff;}
+  .sidebar li a .dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;}
+  .sidebar li a .num{color:#6f7386;font-size:11px;width:16px;flex:0 0 16px;}
+  .main{margin-left:270px;flex:1;min-width:0;padding:44px 56px 90px;max-width:1080px;}
+
+  /* intro */
+  .intro h1{font-size:27px;font-weight:700;margin:0 0 6px;}
+  .intro .sub{color:var(--ink-2);font-size:15px;margin:0 0 18px;}
+  .meta-row{display:flex;gap:18px;flex-wrap:wrap;color:var(--ink-muted);font-size:12.5px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+  .meta-row b{color:var(--ink-2);}
+
+  .legend-types{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:30px;}
+  .legend-types .item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);}
+  .legend-types .swatch{width:11px;height:11px;border-radius:3px;}
+
+  .summary-table{width:100%;border-collapse:collapse;margin-bottom:44px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .summary-table th{text-align:left;background:#f1f2f6;color:var(--ink-2);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:10px 14px;font-weight:700;}
+  .summary-table td{padding:9px 14px;border-top:1px solid var(--line-2);}
+  .summary-table tr:hover td{background:#fbfbfd;}
+  .summary-table a{color:var(--ink);font-weight:500;}
+  .summary-table a:hover{color:var(--accent);}
+
+  /* badges */
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+  .badge.static{background:var(--static-bg);color:var(--static);}
+  .badge.dynamic{background:var(--dynamic-bg);color:var(--dynamic);}
+  .badge.hybrid{background:var(--hybrid-bg);color:var(--hybrid);}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .tag{display:inline-block;font-size:11px;color:var(--ink-muted);background:#eef0f4;padding:3px 9px;border-radius:20px;}
+
+  /* block section */
+  .block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:34px;scroll-margin-top:24px;}
+  .block-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px;}
+  .block-head .idx{width:34px;height:34px;border-radius:9px;background:var(--accent-bg);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:0 0 34px;}
+  .block-head h2{font-size:20px;margin:0 0 4px;font-weight:700;}
+  .block-head .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;}
+  .source-note{font-size:11.5px;color:var(--ink-muted);margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);}
+  .source-note code{background:#f1f2f6;padding:1px 6px;border-radius:4px;font-size:11px;}
+
+  .ref-block{margin:10px 0 22px;}
+  .ref-block summary{cursor:pointer;font-size:12.5px;color:var(--accent-ink);font-weight:600;padding:6px 0;list-style:none;display:inline-flex;align-items:center;gap:6px;}
+  .ref-block summary::-webkit-details-marker{display:none;}
+  .ref-block summary::before{content:"▸";font-size:10px;transition:transform .15s ease;display:inline-block;}
+  .ref-block[open] summary::before{transform:rotate(90deg);}
+  .ref-imgs{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;}
+  .ref-imgs figure{margin:0;flex:1 1 260px;max-width:100%;}
+  .ref-imgs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;background:#fff;}
+  .ref-imgs figcaption{font-size:11px;color:var(--ink-muted);margin-top:6px;text-align:center;}
+
+  .top-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-bottom:22px;}
+
+  /* wireframe */
+  .wf{border:1px solid var(--line);border-radius:10px;background:var(--wf-bg);padding:16px;}
+  .wf-zone{position:relative;margin:0 0 10px;}
+  .wf-num{position:absolute;top:-9px;left:-9px;width:17px;height:17px;border-radius:50%;background:var(--accent);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .wf-row{display:flex;gap:10px;align-items:stretch;}
+  .wf-col{flex:1;min-width:0;}
+  .wf-img{background:var(--wf-img);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--wf-img-ink);font-size:10px;font-weight:700;letter-spacing:.04em;}
+  .wf-line{height:8px;background:var(--wf-line);border-radius:4px;margin:6px 0;}
+  .wf-line.sh{width:45%;} .wf-line.md{width:72%;} .wf-line.lg{width:96%;}
+  .wf-title-line{height:14px;background:var(--wf-line-2);border-radius:4px;margin-bottom:8px;}
+  .wf-title-line.w1{width:62%;} .wf-title-line.w2{width:80%;}
+  .wf-pill{display:inline-block;background:var(--ink);color:#fff;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.03em;}
+  .wf-pill.outline{background:transparent;border:1px solid var(--ink);color:var(--ink);}
+  .wf-pill.light{background:#fff;border:1px solid var(--line-2);color:var(--ink-2);font-weight:500;}
+  .wf-btn{display:inline-block;font-size:10.5px;font-weight:600;padding:6px 12px;border-radius:6px;background:var(--ink);color:#fff;}
+  .wf-btn.outline{background:#fff;border:1px solid var(--ink);color:var(--ink);}
+  .wf-dark{background:#3a3d44;border-radius:8px;padding:12px 14px;color:#e7e8ec;}
+  .wf-dark .wf-line{background:#55585f;}
+  .wf-gray{background:#8d919b;border-radius:8px;padding:12px 14px;color:#f1f2f4;}
+  .wf-gray .wf-line{background:#a7abb3;}
+  .wf-avatar{width:34px;height:34px;border-radius:50%;background:var(--wf-img);flex:0 0 34px;}
+  .wf-table{width:100%;border-collapse:collapse;font-size:9.5px;}
+  .wf-table th{background:var(--ink);color:#fff;padding:5px 7px;text-align:left;font-weight:600;}
+  .wf-table td{padding:5px 7px;border-bottom:1px solid var(--line);color:var(--ink-2);}
+  .wf-table tr:nth-child(even) td{background:#f0f1f4;}
+  .wf-tabs{display:flex;gap:4px;margin-bottom:8px;}
+  .wf-tab{font-size:9.5px;padding:4px 8px;border-radius:4px;background:#eceef2;color:var(--ink-2);}
+  .wf-tab.active{background:var(--ink);color:#fff;}
+  .legend{list-style:none;margin:12px 0 0;padding:0;font-size:11.5px;color:var(--ink-2);}
+  .legend li{display:flex;gap:8px;margin-bottom:5px;}
+  .legend .n{flex:0 0 16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+  /* facts card */
+  .facts{border:1px solid var(--line);border-radius:10px;background:#fafbfc;padding:14px 16px;}
+  .facts h4{margin:0 0 10px;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);}
+  .facts dl{margin:0;}
+  .facts .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line-2);font-size:12.5px;}
+  .facts .row:first-child{border-top:none;}
+  .facts .k{color:var(--ink-muted);flex:0 0 auto;}
+  .facts .v{color:var(--ink);font-weight:500;text-align:right;}
+  .facts code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#eef0f4;padding:1px 5px;border-radius:4px;}
+
+  /* panels */
+  .panel{border:1px solid var(--line);border-left:4px solid var(--p-color,var(--accent));border-radius:10px;padding:16px 18px;margin-bottom:12px;}
+  .panel h3{margin:0 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);display:flex;align-items:center;gap:8px;}
+  .panel h3 .fname{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#f1f2f6;padding:2px 7px;border-radius:5px;color:var(--ink-2);text-transform:none;letter-spacing:0;}
+  .panel p{margin:0 0 8px;color:var(--ink-2);font-size:13px;}
+  .panel ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);}
+  .panel ul li{margin-bottom:5px;}
+  .panel ul li b{color:var(--ink);}
+
+  .attr-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .attr-table th{text-align:left;color:var(--ink-muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line);}
+  .attr-table td{padding:7px 8px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2);}
+  .attr-table td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--ink);white-space:nowrap;}
+  .attr-table td:nth-child(2){white-space:nowrap;color:var(--accent-ink);}
+
+  .ctrl-list{list-style:none;margin:0;padding:0;}
+  .ctrl-list li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;align-items:baseline;}
+  .ctrl-list li:last-child{border-bottom:none;}
+  .ctrl-type{flex:0 0 auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;background:var(--hybrid-bg);color:var(--hybrid);padding:2px 7px;border-radius:5px;white-space:nowrap;}
+  .ctrl-desc{color:var(--ink-2);}
+  .ctrl-desc b{color:var(--ink);}
+
+  .tree{list-style:none;margin:0;padding-left:16px;border-left:1px dashed #c9cdd6;}
+  .tree ul{list-style:none;margin:0;padding-left:16px;border-left:1px dashed #c9cdd6;}
+  .tree li{position:relative;padding:5px 0 5px 14px;font-size:12.5px;color:var(--ink-2);}
+  .tree li::before{content:"";position:absolute;left:-1px;top:15px;width:12px;height:1px;background:#c9cdd6;}
+  .tree li > b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink);font-weight:600;}
+  .tree .note{color:var(--ink-muted);font-size:11.5px;}
+
+  .panels-grid{display:grid;grid-template-columns:1fr;gap:0;}
+
+  @media (max-width:880px){
+    .sidebar{display:none;}
+    .main{margin-left:0;padding:28px 20px 70px;}
+    .top-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="sidebar">
+  <div class="brand">Sistema de bloques Gutenberg</div>
+  <div class="brand-sub">Facultad de Administración de Empresas</div>
+
+  <h5>Encabezado y navegación</h5>
+  <ul>
+    <li><a href="#hero-programa"><span class="num">01</span><span class="dot" style="background:var(--hybrid)"></span>Hero de programa</a></li>
+    <li><a href="#banner-estado"><span class="num">02</span><span class="dot" style="background:var(--dynamic)"></span>Banner de estado</a></li>
+    <li><a href="#submenu-anclas"><span class="num">03</span><span class="dot" style="background:var(--static)"></span>Submenú de anclas</a></li>
+    <li><a href="#barra-inscripcion"><span class="num">04</span><span class="dot" style="background:var(--static)"></span>Barra de inscripción</a></li>
+  </ul>
+
+  <h5>Contenido institucional</h5>
+  <ul>
+    <li><a href="#info-facultad"><span class="num">05</span><span class="dot" style="background:var(--dynamic)"></span>Información de facultad</a></li>
+    <li><a href="#cifras"><span class="num">06</span><span class="dot" style="background:var(--static)"></span>Cifras / indicadores</a></li>
+    <li><a href="#contenido-imagen"><span class="num">07</span><span class="dot" style="background:var(--static)"></span>Contenido + imagen</a></li>
+    <li><a href="#perfil-programa"><span class="num">08</span><span class="dot" style="background:var(--static)"></span>Perfil aspirante/egresado</a></li>
+    <li><a href="#plan-estudios"><span class="num">09</span><span class="dot" style="background:var(--hybrid)"></span>Plan de estudios</a></li>
+  </ul>
+
+  <h5>Contenido dinámico (query)</h5>
+  <ul>
+    <li><a href="#docentes-carrusel"><span class="num">10</span><span class="dot" style="background:var(--dynamic)"></span>Docentes (carrusel)</a></li>
+    <li><a href="#testimonios-carrusel"><span class="num">11</span><span class="dot" style="background:var(--dynamic)"></span>Testimonios (carrusel)</a></li>
+  </ul>
+
+  <h5>Composición avanzada</h5>
+  <ul>
+    <li><a href="#video-contenido"><span class="num">12</span><span class="dot" style="background:var(--static)"></span>Prácticas (video + contenido)</a></li>
+    <li><a href="#presentacion-programa"><span class="num">13</span><span class="dot" style="background:var(--hybrid)"></span>Presentación de programa</a></li>
+  </ul>
+</nav>
+
+<main class="main">
+
+  <div class="intro">
+    <h1>Ficha técnica de bloques Gutenberg</h1>
+    <p class="sub">Facultad de Administración de Empresas — páginas de programa académico</p>
+    <div class="meta-row">
+      <span><b>13</b> bloques documentados</span>
+      <span><b>13</b> capturas de diseño analizadas</span>
+      <span>Contacto: <b>dev@simian.co</b></span>
+      <span>Fecha: <b>01/07/2026</b></span>
+      <span>Versión: <b>1.0</b></span>
+    </div>
+
+    <div class="legend-types">
+      <div class="item"><span class="swatch" style="background:var(--static)"></span><b>Estático</b> — contenido en post_content, save.js genera el markup</div>
+      <div class="item"><span class="swatch" style="background:var(--dynamic)"></span><b>Dinámico</b> — render.php / render_callback, datos desde CPT o meta</div>
+      <div class="item"><span class="swatch" style="background:var(--hybrid)"></span><b>Híbrido</b> — InnerBlocks estáticos + lógica condicional o hijos dinámicos</div>
+    </div>
+  </div>
+
+  <table class="summary-table">
+    <tr><th>#</th><th>Bloque</th><th>Tipo</th><th>Categoría</th><th>Origen del diseño</th></tr>
+    <tr><td>01</td><td><a href="#hero-programa">Hero de programa</a></td><td><span class="badge hybrid">Híbrido</span></td><td>Encabezado</td><td>Hero.png</td></tr>
+    <tr><td>02</td><td><a href="#banner-estado">Banner de estado</a></td><td><span class="badge dynamic">Dinámico</span></td><td>Aviso de estado</td><td>Banner Sin inscripciones abiertas.png</td></tr>
+    <tr><td>03</td><td><a href="#submenu-anclas">Submenú de anclas</a></td><td><span class="badge static">Estático</span></td><td>Navegación</td><td>Submenu.png</td></tr>
+    <tr><td>04</td><td><a href="#barra-inscripcion">Barra de inscripción</a></td><td><span class="badge static">Estático</span></td><td>Información logística</td><td>Inscripcion.png</td></tr>
+    <tr><td>05</td><td><a href="#info-facultad">Información de facultad</a></td><td><span class="badge dynamic">Dinámico</span></td><td>Datos institucionales</td><td>informacion facultad.png</td></tr>
+    <tr><td>06</td><td><a href="#cifras">Cifras / indicadores</a></td><td><span class="badge static">Estático</span></td><td>Contenido estadístico</td><td>Cifras.png</td></tr>
+    <tr><td>07</td><td><a href="#contenido-imagen">Contenido + imagen</a></td><td><span class="badge static">Estático</span></td><td>Editorial</td><td>bloque.png</td></tr>
+    <tr><td>08</td><td><a href="#perfil-programa">Perfil aspirante / egresado</a></td><td><span class="badge static">Estático</span></td><td>Admisión</td><td>perfil.png</td></tr>
+    <tr><td>09</td><td><a href="#plan-estudios">Plan de estudios</a></td><td><span class="badge hybrid">Híbrido</span></td><td>Académico</td><td>plan estudios.png</td></tr>
+    <tr><td>10</td><td><a href="#docentes-carrusel">Docentes (carrusel)</a></td><td><span class="badge dynamic">Dinámico</span></td><td>Query loop</td><td>docentes.png</td></tr>
+    <tr><td>11</td><td><a href="#testimonios-carrusel">Testimonios (carrusel)</a></td><td><span class="badge dynamic">Dinámico</span></td><td>Query loop</td><td>testimonios.png</td></tr>
+    <tr><td>12</td><td><a href="#video-contenido">Prácticas (video + contenido)</a></td><td><span class="badge static">Estático</span></td><td>Editorial multimedia</td><td>practicas.png</td></tr>
+    <tr><td>13</td><td><a href="#presentacion-programa">Presentación de programa</a></td><td><span class="badge hybrid">Híbrido</span></td><td>Composición / layout flexible</td><td>Body.png (3 variantes)</td></tr>
+  </table>
+
+  <!-- ============ 01 HERO DE PROGRAMA ============ -->
+  <section class="block" id="hero-programa">
+    <div class="block-head">
+      <div class="idx">01</div>
+      <div>
+        <h2>Hero de programa</h2>
+        <div class="badges"><span class="badge hybrid">Híbrido</span><span class="tag">Encabezado</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Hero.png</code> — encabezado principal de la página de programa. Componente independiente del Banner de estado (bloque 02): este bloque siempre se renderiza, el banner es opcional y se inserta aparte.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="Hero.png" target="_blank" rel="noopener"><img src="Hero.png" alt="Captura original: hero de programa" loading="lazy"></a><figcaption>Hero.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-col" style="flex:1.4">
+            <div class="wf-zone"><span class="wf-num">1</span><span class="wf-pill">INSCRIPCIONES ABIERTAS</span></div>
+            <div class="wf-zone"><span class="wf-num">2</span><span class="wf-pill light">Facultad: Administración de Empresas</span></div>
+            <div class="wf-zone" style="margin-top:10px"><span class="wf-num">3</span><div class="wf-title-line w2"></div><div class="wf-title-line w1"></div></div>
+            <div class="wf-zone"><span class="wf-num">4</span><span class="tag" style="background:#eceef2">Bogotá &nbsp;|&nbsp; Presencial &nbsp;|&nbsp; 8 semestres</span></div>
+            <div class="wf-zone" style="margin-top:8px"><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone"><span class="wf-num">5</span><span class="wf-btn outline">Contáctanos</span> <span class="wf-btn">Inscríbete</span></div>
+          </div>
+          <div class="wf-col wf-img wf-zone" style="min-height:150px"><span class="wf-num">6</span>IMAGEN</div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Badge de estado — visible solo si <code>estadoInscripcion = abierta</code></li>
+          <li><span class="n">2</span>Etiqueta de facultad (tag)</li>
+          <li><span class="n">3</span>Título del programa (RichText, 1-2 líneas)</li>
+          <li><span class="n">4</span>Meta fila: sede | modalidad | duración</li>
+          <li><span class="n">5</span>Grupo de CTA: Contáctanos (WhatsApp) + Inscríbete</li>
+          <li><span class="n">6</span>Imagen o video del programa</li>
+        </div>
+      </div>
+
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/hero-programa</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Encabezados</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-megaphone</code></span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Primer bloque de la página de programa</span></div>
+        <div class="row"><span class="k">Multi-instancia</span><span class="v">No (único por página)</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>hero-programa</b>
+          <ul>
+            <li><b>badge-estado</b> <span class="note">— condicional</span></li>
+            <li><b>tag-facultad</b></li>
+            <li><b>heading</b> <span class="note">título del programa</span></li>
+            <li><b>meta-row</b> <span class="note">sede · modalidad · duración</span></li>
+            <li><b>descripcion</b> <span class="note">RichText</span></li>
+            <li><b>grupo-botones</b>
+              <ul>
+                <li><b>boton-contacto</b></li>
+                <li><b>boton-inscripcion</b></li>
+              </ul>
+            </li>
+            <li><b>media</b> <span class="note">imagen o video</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>estadoInscripcion</td><td>string enum</td><td>'abierta'</td><td>'abierta' | 'cerrada' — controla solo la visibilidad del badge superior</td></tr>
+        <tr><td>textoBadge</td><td>string</td><td>"INSCRIPCIONES ABIERTAS"</td><td>Texto del badge superior</td></tr>
+        <tr><td>facultad</td><td>string</td><td>—</td><td>Etiqueta de facultad/dependencia</td></tr>
+        <tr><td>titulo</td><td>rich-text</td><td>—</td><td>Título del programa</td></tr>
+        <tr><td>sede, modalidad, duracion</td><td>string</td><td>—</td><td>Campos de la fila de meta</td></tr>
+        <tr><td>descripcion</td><td>rich-text</td><td>—</td><td>Párrafo descriptivo corto</td></tr>
+        <tr><td>imagen</td><td>object (media)</td><td>—</td><td>id / url / alt de la imagen o video</td></tr>
+        <tr><td>botonContacto, botonInscripcion</td><td>object</td><td>—</td><td>{ texto, url } de cada CTA</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Mostrar badge de inscripciones abiertas</b></span></li>
+        <li><span class="ctrl-type">TextControl</span><span class="ctrl-desc"><b>Datos del programa</b> — facultad, sede, modalidad, duración</span></li>
+        <li><span class="ctrl-type">TextControl ×2</span><span class="ctrl-desc"><b>Botones</b> — texto y URL de Contáctanos e Inscríbete</span></li>
+        <li><span class="ctrl-type">MediaUpload</span><span class="ctrl-desc"><b>Imagen / video</b> — reemplazar o quitar</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Título y descripción editables in-place con <b>RichText</b></li>
+        <li>El badge se muestra u oculta en vivo según <b>estadoInscripcion</b>, sin afectar el resto del bloque</li>
+        <li><b>MediaPlaceholder</b> cuando no hay imagen asignada</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">render.php</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque dinámico: <b>save()</b> retorna null</li>
+        <li>El estado de inscripción puede calcularse automáticamente comparando un campo de fecha de cierre con la fecha actual, con posibilidad de <i>override</i> manual desde el Inspector</li>
+        <li>Lee facultad/sede/modalidad desde meta del post o desde los atributos si se editaron manualmente</li>
+        <li>Comparte la misma fuente de estado (meta del post) que el Banner de estado (02), sin depender de él</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Variación con video de fondo en lugar de imagen estática</li>
+        <li>Variante compacta sin descripción, para subpáginas del mismo programa</li>
+        <li>Cálculo automático del estado vía integración con calendario académico</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 02 BANNER DE ESTADO (SIN INSCRIPCIONES) ============ -->
+  <section class="block" id="banner-estado">
+    <div class="block-head">
+      <div class="idx">02</div>
+      <div>
+        <h2>Banner de estado (sin inscripciones)</h2>
+        <div class="badges"><span class="badge dynamic">Dinámico</span><span class="tag">Aviso de estado</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Banner Sin inscripciones abiertas.png</code> — componente independiente del Hero (01): una barra de aviso de ancho completo que se inserta debajo del Hero y solo se imprime en el frontend cuando el programa no tiene inscripciones abiertas.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="Banner%20Sin%20inscripciones%20abiertas.png" target="_blank" rel="noopener"><img src="Banner%20Sin%20inscripciones%20abiertas.png" alt="Captura original: banner sin inscripciones abiertas" loading="lazy"></a><figcaption>Banner Sin inscripciones abiertas.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone wf-dark" style="display:flex;align-items:center;gap:14px">
+          <span class="wf-num">1</span>
+          <span style="width:20px;height:20px;border-radius:50%;border:1px solid #9a9da5;flex:0 0 20px;text-align:center;font-size:11px;line-height:18px;color:#c7cad2">i</span>
+          <div style="flex:1;min-width:0"><span class="wf-num" style="left:auto;position:static;display:inline-flex;margin-right:4px">2</span><div class="wf-line lg" style="display:inline-block;vertical-align:middle;width:70%"></div><div class="wf-line md"></div></div>
+          <div style="flex:0 0 190px;display:flex;flex-direction:column;gap:6px">
+            <span class="wf-num" style="left:auto;position:static;display:inline-flex;margin-bottom:2px">3</span>
+            <span class="wf-btn outline" style="border-color:#9a9da5;color:#e7e8ec;text-align:center">Contáctanos</span>
+            <span class="wf-btn outline" style="border-color:#9a9da5;color:#e7e8ec;text-align:center">Solicita más información</span>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Ícono informativo (círculo con "i")</li>
+          <li><span class="n">2</span>Mensaje de aviso (RichText): "Este programa actualmente no tiene inscripciones abiertas..."</li>
+          <li><span class="n">3</span>Grupo de 2 botones outline: Contáctanos (WhatsApp) + Solicita más información</li>
+        </div>
+      </div>
+
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/banner-estado-inscripcion</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Aviso de estado</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-info-outline</code></span></div>
+        <div class="row"><span class="k">Fuente del estado</span><span class="v">Meta del post (fecha de cierre / flag manual)</span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Debajo del Hero (01), independiente de él</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>banner-estado-inscripcion</b>
+          <ul>
+            <li><b>icono</b> <span class="note">informativo</span></li>
+            <li><b>mensaje</b> <span class="note">RichText</span></li>
+            <li><b>grupo-botones</b>
+              <ul>
+                <li><b>boton-contacto</b></li>
+                <li><b>boton-solicita-info</b></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>mensaje</td><td>rich-text</td><td>"Este programa actualmente no tiene inscripciones abiertas..."</td><td>Texto del aviso</td></tr>
+        <tr><td>icono</td><td>string</td><td>'info'</td><td>Ícono mostrado a la izquierda</td></tr>
+        <tr><td>botonContacto</td><td>object</td><td>—</td><td>{ texto, url } — CTA de WhatsApp</td></tr>
+        <tr><td>botonSolicitaInfo</td><td>object</td><td>—</td><td>{ texto, url } — CTA alternativo</td></tr>
+        <tr><td>forzarVisible</td><td>boolean</td><td>false</td><td>Override manual para previsualizar en el editor</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">TextControl ×2</span><span class="ctrl-desc"><b>Botones</b> — texto y URL de Contáctanos y Solicita más información</span></li>
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Forzar visualización</b> — solo afecta la vista previa en el editor</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Se muestra siempre en el lienzo, independientemente del estado real del programa, para poder editar mensaje y botones</li>
+        <li>Mensaje editable con <b>RichText</b>; botones con <b>TextControl</b> en el Inspector</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">render.php</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque dinámico: <b>save()</b> retorna null</li>
+        <li>El <code>render_callback</code> consulta el estado de inscripción del programa (meta del post o fecha de cierre) y solo imprime el markup si está cerrada</li>
+        <li>Si el programa tiene inscripciones abiertas, el bloque no renderiza nada en el frontend</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Variante de color (ámbar) para "lista de espera" en lugar de cierre total</li>
+        <li>Countdown hasta la fecha de reapertura de inscripciones</li>
+        <li>Versión sticky en la parte superior de la página mientras el programa esté cerrado</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 03 SUBMENU DE ANCLAS ============ -->
+  <section class="block" id="submenu-anclas">
+    <div class="block-head">
+      <div class="idx">03</div>
+      <div>
+        <h2>Submenú de anclas</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Navegación</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Submenu.png</code> — barra secundaria fija que enlaza a las secciones internas de la página.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="Submenu.png" target="_blank" rel="noopener"><img src="Submenu.png" alt="Captura original: submenú de anclas" loading="lazy"></a><figcaption>Submenu.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone" style="display:flex;align-items:center;gap:14px;background:#e4e6ea;padding:10px 14px;border-radius:8px">
+          <span class="wf-num">1</span>
+          <span style="font-size:10px;font-weight:700;border-bottom:2px solid var(--ink)">Resumen</span>
+          <span style="font-size:10px;color:var(--ink-2)">Presentación</span>
+          <span style="font-size:10px;color:var(--ink-2)">Perfiles</span>
+          <span style="font-size:10px;color:var(--ink-2)">Plan de estudios</span>
+          <span style="font-size:10px;color:var(--ink-2)">Docentes</span>
+          <span style="flex:1"></span>
+          <span class="wf-btn outline" style="padding:4px 9px">Contáctanos</span>
+          <span class="wf-btn" style="padding:4px 9px">Inscríbete</span>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Lista de ítems de ancla (repetible) — etiqueta + destino <code>#anchor</code>. El primer ítem se muestra activo (subrayado) por scrollspy en frontend</li>
+          <li><span class="n">2</span>Grupo CTA reutilizado del patrón global (Contáctanos / Inscríbete)</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/submenu-anclas</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Navegación</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-menu</code></span></div>
+        <div class="row"><span class="k">Comportamiento</span><span class="v">Sticky + scrollspy (frontend JS)</span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Debajo del Hero de programa</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>submenu-anclas</b>
+          <ul>
+            <li><b>nav</b>
+              <ul>
+                <li><b>item-ancla</b> <span class="note">× N, InnerBlocks repetible</span></li>
+              </ul>
+            </li>
+            <li><b>grupo-cta</b>
+              <ul>
+                <li><b>boton-contacto</b></li>
+                <li><b>boton-inscripcion</b></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>items</td><td>array</td><td>[]</td><td>{ label, anchor } por cada ítem del menú</td></tr>
+        <tr><td>sticky</td><td>boolean</td><td>true</td><td>Fija la barra al hacer scroll</td></tr>
+        <tr><td>colorActivo</td><td>string</td><td>—</td><td>Color del subrayado del ítem activo</td></tr>
+        <tr><td>botonContacto, botonInscripcion</td><td>object</td><td>—</td><td>{ texto, url } de cada CTA</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">Repeater</span><span class="ctrl-desc"><b>Ítems del menú</b> — TextControl etiqueta + selector de ancla destino</span></li>
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Fijar al hacer scroll</b> (sticky)</span></li>
+        <li><span class="ctrl-type">ColorControl</span><span class="ctrl-desc"><b>Color de estado activo</b></span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Lista ordenable por arrastre para reordenar los ítems</li>
+        <li>Vista previa simula el subrayado en el primer ítem como referencia visual (estático, no funcional en el editor)</li>
+        <li>Aviso si el ancla configurada no coincide con ningún <code>id</code> de heading presente en la página</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: guarda un <code>&lt;nav&gt;</code> con enlaces <code>#ancla</code> y atributo de interactividad para el script de scrollspy</li>
+        <li>El estado "activo" se resuelve 100% en frontend (IntersectionObserver), no se persiste en el markup guardado</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Modo acordeón/dropdown en mobile</li>
+        <li>Barra de progreso de lectura debajo del submenú</li>
+        <li>Auto-generación de ítems desde los bloques heading con atributo anchor de la página</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 04 BARRA DE INSCRIPCION ============ -->
+  <section class="block" id="barra-inscripcion">
+    <div class="block-head">
+      <div class="idx">04</div>
+      <div>
+        <h2>Barra de inscripción</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Información logística</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Inscripcion.png</code> — dos ejemplos con distinta cantidad de líneas de detalle, por eso el contenido se modela como repetidor flexible.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="Inscripcion.png" target="_blank" rel="noopener"><img src="Inscripcion.png" alt="Captura original: barra de inscripción" loading="lazy"></a><figcaption>Inscripcion.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone wf-dark" style="display:flex;gap:0">
+          <span class="wf-num">1</span>
+          <div style="flex:1;display:flex;gap:20px;min-width:0">
+            <div style="flex:1;min-width:0"><div class="wf-line sh" style="background:#7d818a"></div><div class="wf-line md"></div><div class="wf-line sh"></div></div>
+            <div style="flex:1;min-width:0"><div class="wf-line sh" style="background:#7d818a"></div><div class="wf-line md"></div></div>
+          </div>
+          <div style="flex:0 0 130px;display:flex;flex-direction:column;gap:6px;justify-content:center">
+            <span class="wf-btn" style="background:#fff;color:#1c1e22;text-align:center">Inscríbete</span>
+            <span class="wf-btn outline" style="border-color:#7d818a;color:#e7e8ec;text-align:center">Contáctanos</span>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>N × ítem informativo (ícono + título + líneas de detalle en RichText multilínea) — ejemplo: "Fechas importantes" y "Horarios"</li>
+          <li><span class="n">2</span>Grupo de botones sobre fondo oscuro contrastante</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/barra-inscripcion</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Información logística</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-calendar-alt</code></span></div>
+        <div class="row"><span class="k">Variantes de color</span><span class="v">Oscuro / gris</span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Franja fija sobre Plan de estudios o al pie del Hero</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>barra-inscripcion</b>
+          <ul>
+            <li><b>item-informativo</b> <span class="note">× 2-4, InnerBlocks repetible</span>
+              <ul>
+                <li><b>icono</b></li>
+                <li><b>titulo</b></li>
+                <li><b>detalle</b> <span class="note">RichText multilínea</span></li>
+              </ul>
+            </li>
+            <li><b>grupo-botones</b></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>items</td><td>array</td><td>[]</td><td>{ icono, titulo, detalle } por ítem, vía InnerBlocks</td></tr>
+        <tr><td>variante</td><td>string enum</td><td>'oscuro'</td><td>'oscuro' | 'gris'</td></tr>
+        <tr><td>botonInscribete, botonContacto</td><td>object</td><td>—</td><td>{ texto, url }</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">IconPicker</span><span class="ctrl-desc">Ícono por ítem (calendario, reloj, ...)</span></li>
+        <li><span class="ctrl-type">SelectControl</span><span class="ctrl-desc"><b>Apariencia</b> — variante de color oscuro/gris</span></li>
+        <li><span class="ctrl-type">TextControl</span><span class="ctrl-desc"><b>Botones</b> — texto y URL</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>RichText multilínea para el detalle, permite quiebres de línea entre "Fecha límite" e "Inicio de clase"</li>
+        <li>Appender de InnerBlocks limitado entre 2 y 4 ítems mediante validación de <code>templateLock</code></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: serializa la estructura completa de ítems y botones</li>
+        <li>Los íconos se guardan como clase CSS o SVG inline según el picker elegido</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Cuenta regresiva (countdown) hasta el cierre de inscripciones</li>
+        <li>Botón de descarga de evento .ics para el calendario personal</li>
+        <li>Versión apilada vertical para mobile</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 05 INFORMACION DE FACULTAD ============ -->
+  <section class="block" id="info-facultad">
+    <div class="block-head">
+      <div class="idx">05</div>
+      <div>
+        <h2>Información de facultad</h2>
+        <div class="badges"><span class="badge dynamic">Dinámico</span><span class="tag">Datos institucionales</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>informacion facultad.png</code> — datos que se repiten en múltiples páginas de programa, candidatos a fuente centralizada.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="informacion%20facultad.png" target="_blank" rel="noopener"><img src="informacion%20facultad.png" alt="Captura original: información de facultad" loading="lazy"></a><figcaption>informacion facultad.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-col" style="flex:1.6">
+            <div class="wf-zone"><span class="wf-num">1</span><div class="wf-title-line w1"></div></div>
+            <div class="wf-row">
+              <div class="wf-col"><span class="wf-num" style="position:static;display:inline-flex;margin-right:4px">2</span><div class="wf-line sh"></div><div class="wf-line md"></div><div class="wf-line sh"></div></div>
+              <div class="wf-col"><span class="wf-num" style="position:static;display:inline-flex;margin-right:4px">3</span><div class="wf-line sh"></div><div class="wf-line md"></div><div class="wf-line lg"></div></div>
+            </div>
+          </div>
+          <div class="wf-col wf-img wf-zone" style="min-height:100px"><span class="wf-num">4</span>IMAGEN</div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Nombre de la facultad (heading)</li>
+          <li><span class="n">2</span>Columna: dirección, e-mail, horario de atención</li>
+          <li><span class="n">3</span>Columna: teléfonos y lista de extensiones</li>
+          <li><span class="n">4</span>Imagen institucional</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/info-facultad</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Datos institucionales</span></div>
+        <div class="row"><span class="k">Fuente de datos</span><span class="v">CPT "Facultad" u opciones ACF</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-building</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>info-facultad</b>
+          <ul>
+            <li><b>heading</b> <span class="note">nombre de la facultad</span></li>
+            <li><b>columna-contacto</b> <span class="note">dirección, e-mail, horario</span></li>
+            <li><b>columna-telefonos</b> <span class="note">teléfonos, lista de extensiones</span></li>
+            <li><b>media</b> <span class="note">imagen institucional</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>facultadId</td><td>number</td><td>—</td><td>ID del post/término de Facultad relacionado</td></tr>
+        <tr><td>fuenteDatos</td><td>string enum</td><td>'cpt'</td><td>'cpt' | 'manual'</td></tr>
+        <tr><td>direccion, email, horario</td><td>string</td><td>—</td><td>Override manual (solo si fuenteDatos = manual)</td></tr>
+        <tr><td>telefonos, extensiones</td><td>array&lt;string&gt;</td><td>—</td><td>Override manual</td></tr>
+        <tr><td>imagen</td><td>object (media)</td><td>—</td><td>Imagen institucional</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">SelectControl</span><span class="ctrl-desc"><b>Fuente de datos</b> — elegir Facultad (CPT) o Manual</span></li>
+        <li><span class="ctrl-type">TextControl</span><span class="ctrl-desc"><b>Contenido manual</b> — visible solo si fuente = manual</span></li>
+        <li><span class="ctrl-type">MediaUpload</span><span class="ctrl-desc">Imagen institucional</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Previsualiza los datos reales de la Facultad seleccionada consultando <code>core-data</code></li>
+        <li>Placeholder "Selecciona una facultad" cuando no hay <code>facultadId</code> asignado</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">render.php</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque dinámico: <b>save()</b> retorna null</li>
+        <li>Arma el HTML leyendo los campos de la Facultad seleccionada (meta o ACF); usa el override manual si <code>fuenteDatos = manual</code></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Mapa embebido junto a la dirección</li>
+        <li>Botón "Cómo llegar"</li>
+        <li>Sincronización automática con el directorio institucional central</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 06 CIFRAS ============ -->
+  <section class="block" id="cifras">
+    <div class="block-head">
+      <div class="idx">06</div>
+      <div>
+        <h2>Cifras / indicadores</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Contenido estadístico</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Cifras.png</code> — 4 indicadores en fila, cada uno con número grande y descripción corta.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="Cifras.png" target="_blank" rel="noopener"><img src="Cifras.png" alt="Captura original: cifras / indicadores" loading="lazy"></a><figcaption>Cifras.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone" style="display:flex;gap:14px">
+          <span class="wf-num">1</span>
+          <div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--ink-2)">95%</div><div class="wf-line sh" style="margin:6px auto"></div></div>
+          <div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--ink-2)">456</div><div class="wf-line sh" style="margin:6px auto"></div></div>
+          <div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--ink-2)">7</div><div class="wf-line sh" style="margin:6px auto"></div></div>
+          <div style="flex:1;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--ink-2)">128</div><div class="wf-line sh" style="margin:6px auto"></div></div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>N × indicador (bloque hijo repetible): valor grande + descripción corta en RichText</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/cifras</code></span></div>
+        <div class="row"><span class="k">Bloque hijo</span><span class="v"><code>facultad/indicador-item</code></span></div>
+        <div class="row"><span class="k">Columnas</span><span class="v">2-6 (configurable)</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-chart-bar</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>cifras</b>
+          <ul>
+            <li><b>indicador-item</b> <span class="note">× N, InnerBlocks</span>
+              <ul>
+                <li><b>valor</b> <span class="note">ej. "95%", "456"</span></li>
+                <li><b>descripcion</b> <span class="note">RichText corto</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>columnas</td><td>number</td><td>4</td><td>Rango 2-6</td></tr>
+        <tr><td>alineacion</td><td>string</td><td>'center'</td><td>'left' | 'center'</td></tr>
+        <tr><td>valor <span class="note">(hijo)</span></td><td>string</td><td>—</td><td>Cifra o porcentaje mostrado</td></tr>
+        <tr><td>descripcion <span class="note">(hijo)</span></td><td>rich-text</td><td>—</td><td>Texto de apoyo</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">RangeControl</span><span class="ctrl-desc"><b>Número de columnas</b> (2-6)</span></li>
+        <li><span class="ctrl-type">—</span><span class="ctrl-desc">Ítems se editan inline en el lienzo, sin panel adicional</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li><code>useInnerBlocksProps</code> con plantilla inicial de 4 indicadores</li>
+        <li>Grid responsivo idéntico al frontend, controlado por variable CSS <code>--cols</code></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: serializa <code>InnerBlocks.Content</code> dentro de un grid con <code>--cols</code> según el atributo</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Animación de conteo incremental al entrar en el viewport</li>
+        <li>Íconos opcionales sobre cada cifra</li>
+        <li>Variante con fondo de color por indicador</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 07 CONTENIDO + IMAGEN ============ -->
+  <section class="block" id="contenido-imagen">
+    <div class="block-head">
+      <div class="idx">07</div>
+      <div>
+        <h2>Contenido + imagen</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Editorial</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>bloque.png</code> ("¿Por qué estudiar...?") — patrón editorial genérico de 2 columnas reutilizable en distintas secciones.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="bloque.png" target="_blank" rel="noopener"><img src="bloque.png" alt="Captura original: contenido + imagen" loading="lazy"></a><figcaption>bloque.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row" style="background:#eceef2;padding:12px;border-radius:8px">
+          <div class="wf-col" style="flex:1.3">
+            <div class="wf-zone"><span class="wf-num">1</span><div class="wf-title-line w2"></div><div class="wf-title-line w1"></div></div>
+            <div class="wf-zone"><span class="wf-num">2</span><div class="wf-line lg"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+          </div>
+          <div class="wf-col wf-img wf-zone" style="min-height:100px"><span class="wf-num">3</span>IMAGEN</div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Título (heading, 2 líneas)</li>
+          <li><span class="n">2</span>Párrafo de contenido (RichText largo)</li>
+          <li><span class="n">3</span>Imagen lateral — posición configurable izquierda/derecha</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/contenido-imagen</code></span></div>
+        <div class="row"><span class="k">Categoría</span><span class="v">Editorial</span></div>
+        <div class="row"><span class="k">Reutilización</span><span class="v">Base del bloque de Prácticas (12)</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-align-left</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>contenido-imagen</b>
+          <ul>
+            <li><b>titulo</b></li>
+            <li><b>contenido</b> <span class="note">RichText</span></li>
+            <li><b>media</b> <span class="note">imagen</span></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>titulo</td><td>rich-text</td><td>—</td><td>Título de la sección</td></tr>
+        <tr><td>contenido</td><td>rich-text</td><td>—</td><td>Párrafo principal</td></tr>
+        <tr><td>imagen</td><td>object (media)</td><td>—</td><td>id / url / alt</td></tr>
+        <tr><td>posicionImagen</td><td>string enum</td><td>'derecha'</td><td>'derecha' | 'izquierda'</td></tr>
+        <tr><td>colorFondo</td><td>string</td><td>#E8E8E8</td><td>Color de fondo de la sección</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">ButtonGroup</span><span class="ctrl-desc"><b>Posición de imagen</b> — izquierda / derecha</span></li>
+        <li><span class="ctrl-type">PanelColorSettings</span><span class="ctrl-desc"><b>Color de fondo</b></span></li>
+        <li><span class="ctrl-type">MediaUpload</span><span class="ctrl-desc">Reemplazar / quitar imagen</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>RichText con formato restringido (negrita permitida, sin headings anidados)</li>
+        <li>MediaPlaceholder si no hay imagen; controles de reemplazo al pasar el cursor</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: guarda un contenedor con clase condicional según <code>posicionImagen</code> y estilo inline de <code>colorFondo</code></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Variante con video en vez de imagen (compartida con el bloque 11)</li>
+        <li>Variante sin imagen, texto a ancho completo</li>
+        <li>Fondo con overlay de color sobre la imagen</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 08 PERFIL ASPIRANTE/EGRESADO ============ -->
+  <section class="block" id="perfil-programa">
+    <div class="block-head">
+      <div class="idx">08</div>
+      <div>
+        <h2>Perfil aspirante / egresado</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Admisión</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>perfil.png</code> — 2 variantes de la misma plantilla: con y sin barra lateral, alternadas por un ToggleControl.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="perfil.png" target="_blank" rel="noopener"><img src="perfil.png" alt="Captura original: perfil aspirante / egresado" loading="lazy"></a><figcaption>perfil.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-col" style="flex:0.85">
+            <div class="wf-zone" style="background:#eceef2;padding:8px;border-radius:6px"><span class="wf-num">1</span><div class="wf-line sh"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone" style="background:#eceef2;padding:8px;border-radius:6px;margin-top:6px"><span class="wf-num">2</span><div class="wf-line sh"></div><div class="wf-line md"></div><div class="wf-line sh"></div></div>
+            <div class="wf-zone wf-dark" style="margin-top:6px;padding:8px"><span class="wf-num" style="background:#c14545">3</span><div class="wf-line sh" style="background:#7d818a"></div></div>
+          </div>
+          <div class="wf-col" style="flex:1.4">
+            <div class="wf-zone"><span class="wf-num">4</span><div class="wf-title-line w1"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone"><span class="wf-num">5</span><div class="wf-title-line w1"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone wf-img" style="min-height:70px"><span class="wf-num">6</span>IMAGEN</div>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Sidebar — Horarios (lista)</li>
+          <li><span class="n">2</span>Sidebar — Requisitos (lista con enlaces) y Fechas importantes</li>
+          <li><span class="n" style="background:#c14545">3</span>Sidebar — 2 cajas CTA oscuras: "Proceso de inscripción" / "Proceso de matrícula"</li>
+          <li><span class="n">4</span>"Perfil del aspirante" (heading + RichText)</li>
+          <li><span class="n">5</span>"Perfil del egresado" (heading + RichText)</li>
+          <li><span class="n">6</span>"¿Dónde se desempeñan los egresados?" (heading + imagen + párrafo)</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/perfil-programa</code></span></div>
+        <div class="row"><span class="k">Layout</span><span class="v">1 o 2 columnas según <code>mostrarSidebar</code></span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-id</code></span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Sección "Perfiles" del submenú de anclas</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>perfil-programa</b>
+          <ul>
+            <li><b>sidebar</b> <span class="note">condicional, mostrarSidebar = true</span>
+              <ul>
+                <li><b>horarios</b> <span class="note">lista</span></li>
+                <li><b>requisitos</b> <span class="note">lista con enlaces</span></li>
+                <li><b>fechas-importantes</b> <span class="note">lista</span></li>
+                <li><b>caja-cta</b> <span class="note">× 2</span></li>
+              </ul>
+            </li>
+            <li><b>contenido-principal</b>
+              <ul>
+                <li><b>perfil-aspirante</b></li>
+                <li><b>perfil-egresado</b></li>
+                <li><b>desempeno-egresados</b> <span class="note">heading + imagen + texto</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>mostrarSidebar</td><td>boolean</td><td>true</td><td>Alterna entre layout de 1 o 2 columnas</td></tr>
+        <tr><td>horarios</td><td>array&lt;string&gt;</td><td>[]</td><td>Lista de horarios disponibles</td></tr>
+        <tr><td>requisitos</td><td>array&lt;{texto,url}&gt;</td><td>[]</td><td>Lista con enlaces opcionales</td></tr>
+        <tr><td>fechasImportantes</td><td>array&lt;string&gt;</td><td>[]</td><td>Lista de fechas clave</td></tr>
+        <tr><td>cajaCta1, cajaCta2</td><td>object</td><td>—</td><td>{ titulo, texto, botonTexto, url }</td></tr>
+        <tr><td>perfilAspirante, perfilEgresado</td><td>rich-text</td><td>—</td><td>Texto largo de cada perfil</td></tr>
+        <tr><td>desempenoTitulo, desempenoImagen, desempenoTexto</td><td>mixto</td><td>—</td><td>Sección final</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Mostrar barra lateral</b></span></li>
+        <li><span class="ctrl-type">Repeater</span><span class="ctrl-desc">Horarios / Requisitos (con URL opcional) / Fechas importantes</span></li>
+        <li><span class="ctrl-type">PanelBody ×2</span><span class="ctrl-desc">Configuración de cada caja CTA</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Renderizado condicional de columnas: <code>1fr 3fr</code> con sidebar, <code>1fr</code> sin ella</li>
+        <li>Al desactivar el sidebar, sus InnerBlocks se ocultan pero no se eliminan, para no perder contenido si se reactiva</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: serializa el <code>&lt;aside&gt;</code> solo si <code>mostrarSidebar</code> es verdadero</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Variante "solo aspirante" o "solo egresado"</li>
+        <li>Acordeón en mobile para Horarios / Requisitos / Fechas</li>
+        <li>Timeline visual para "Fechas importantes"</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 09 PLAN DE ESTUDIOS ============ -->
+  <section class="block" id="plan-estudios">
+    <div class="block-head">
+      <div class="idx">09</div>
+      <div>
+        <h2>Plan de estudios</h2>
+        <div class="badges"><span class="badge hybrid">Híbrido</span><span class="tag">Académico</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>plan estudios.png</code> — tabs de periodo académico (1-8) con desbordamiento por flechas y tabla de asignaturas.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="plan%20estudios.png" target="_blank" rel="noopener"><img src="plan%20estudios.png" alt="Captura original: plan de estudios" loading="lazy"></a><figcaption>plan estudios.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone"><span class="wf-num">1</span><div class="wf-title-line w1"></div></div>
+        <div class="wf-zone"><span class="wf-num">2</span>
+          <div class="wf-tabs">
+            <span class="wf-tab active">1</span><span class="wf-tab">2</span><span class="wf-tab">3</span><span class="wf-tab">4</span><span class="wf-tab">5</span><span class="wf-tab">6</span>
+          </div>
+        </div>
+        <div class="wf-zone"><span class="wf-num">3</span>
+          <table class="wf-table">
+            <tr><th>Asignatura</th><th>Créditos</th><th>Hrs. directo</th><th>Hrs. independiente</th></tr>
+            <tr><td>Pensamiento estratégico</td><td>2</td><td>64</td><td>32</td></tr>
+            <tr><td>Liderazgo personal</td><td>1</td><td>32</td><td>16</td></tr>
+            <tr><td>Sostenibilidad</td><td>2</td><td>64</td><td>32</td></tr>
+          </table>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Título de la sección</li>
+          <li><span class="n">2</span>Tabs de periodo académico (1-8), con flechas prev/next si desbordan</li>
+          <li><span class="n">3</span>Tabla de asignaturas con zebra striping: Asignatura, Créditos, Hrs. Trabajo Directo, Hrs. Trabajo Independiente</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/plan-estudios</code></span></div>
+        <div class="row"><span class="k">Datos</span><span class="v">Array anidado semestres → asignaturas</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-list-view</code></span></div>
+        <div class="row"><span class="k">Contexto de uso</span><span class="v">Sección "Plan de estudios" del submenú</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>plan-estudios</b>
+          <ul>
+            <li><b>titulo</b></li>
+            <li><b>tabs-semestre</b>
+              <ul>
+                <li><b>semestre</b> <span class="note">× N (1-8+)</span>
+                  <ul>
+                    <li><b>fila-asignatura</b> <span class="note">× N: nombre, créditos, hrs. directo, hrs. independiente</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>titulo</td><td>string</td><td>"Plan de estudios"</td><td>Título de la sección</td></tr>
+        <tr><td>semestres</td><td>array</td><td>[]</td><td>{ numero, asignaturas: [{nombre, creditos, hrsDirecto, hrsIndependiente}] }</td></tr>
+        <tr><td>semestreActivo</td><td>number</td><td>1</td><td>Tab visible por defecto (solo estado inicial)</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">Button</span><span class="ctrl-desc"><b>Agregar / eliminar semestre</b></span></li>
+        <li><span class="ctrl-type">Tabla editable</span><span class="ctrl-desc">Añadir/eliminar filas de asignatura del semestre activo, edición directa en el lienzo</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Control de tabs con estado local del editor (no persiste cuál estaba activa al guardar)</li>
+        <li>Tabla renderizada con celdas editables (RichText por celda) directamente en el lienzo</li>
+        <li>Botones "+ fila" y "+ semestre" visibles en el lienzo</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> / <span class="fname">render.php</span></h3>
+      <ul>
+        <li>Variante estática: serializa todas las tablas de todos los semestres ocultas por CSS según la tab activa; un script frontend controla la visibilidad</li>
+        <li>Variante dinámica: guarda solo el JSON de <code>semestres</code> y <code>render.php</code> arma el HTML + datos para el script de tabs</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Exportar el plan de estudios a PDF</li>
+        <li>Vista "malla curricular" con diagrama de prerrequisitos</li>
+        <li>Filtro por énfasis o línea de profundización</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 10 DOCENTES ============ -->
+  <section class="block" id="docentes-carrusel">
+    <div class="block-head">
+      <div class="idx">10</div>
+      <div>
+        <h2>Docentes (carrusel)</h2>
+        <div class="badges"><span class="badge dynamic">Dinámico</span><span class="tag">Query loop</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>docentes.png</code> — carrusel de tarjetas alimentado por CPT "Docente".</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="docentes.png" target="_blank" rel="noopener"><img src="docentes.png" alt="Captura original: docentes carrusel" loading="lazy"></a><figcaption>docentes.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-zone"><span class="wf-num">1</span><div class="wf-title-line w1"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+        <div class="wf-zone" style="display:flex;align-items:center;gap:10px">
+          <span class="wf-num">2</span>
+          <span style="width:20px;height:20px;border-radius:50%;background:#eceef2;flex:0 0 20px;text-align:center;font-size:11px;line-height:20px">‹</span>
+          <div style="display:flex;gap:10px;flex:1">
+            <div style="text-align:center;flex:1"><div class="wf-avatar" style="margin:0 auto"></div><div class="wf-line sh" style="margin:6px auto"></div></div>
+            <div style="text-align:center;flex:1"><div class="wf-avatar" style="margin:0 auto"></div><div class="wf-line sh" style="margin:6px auto"></div></div>
+            <div style="text-align:center;flex:1"><div class="wf-avatar" style="margin:0 auto"></div><div class="wf-line sh" style="margin:6px auto"></div></div>
+          </div>
+          <span style="width:20px;height:20px;border-radius:50%;background:#eceef2;flex:0 0 20px;text-align:center;font-size:11px;line-height:20px">›</span>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Heading + descripción (estático)</li>
+          <li><span class="n">2</span>Carrusel: tarjeta docente (avatar, nombre, enlace "Ver perfil") + flechas + paginación por puntos</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/docentes-carrusel</code></span></div>
+        <div class="row"><span class="k">Fuente</span><span class="v">WP_Query sobre CPT "Docente"</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-groups</code></span></div>
+        <div class="row"><span class="k">Librería sugerida</span><span class="v">Swiper / Splide o Interactivity API</span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>docentes-carrusel</b>
+          <ul>
+            <li><b>titulo</b></li>
+            <li><b>descripcion</b></li>
+            <li><b>carrusel</b>
+              <ul>
+                <li><b>tarjeta-docente</b> <span class="note">× N, generadas por WP_Query</span></li>
+                <li><b>controles</b> <span class="note">flechas + paginación</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>titulo, descripcion</td><td>rich-text</td><td>—</td><td>Encabezado de la sección</td></tr>
+        <tr><td>numeroItems</td><td>number</td><td>10</td><td>Cuántos docentes traer</td></tr>
+        <tr><td>taxonomiaFiltro</td><td>string</td><td>—</td><td>Filtro por programa/facultad</td></tr>
+        <tr><td>itemsVisibles</td><td>object</td><td>{desktop:5,tablet:3,mobile:1}</td><td>Elementos visibles por breakpoint</td></tr>
+        <tr><td>autoplay</td><td>boolean</td><td>false</td><td>Reproducción automática</td></tr>
+        <tr><td>velocidadAutoplay</td><td>number</td><td>4000</td><td>ms entre transiciones</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">QueryControls</span><span class="ctrl-desc">Orden, número de posts, filtro por taxonomía</span></li>
+        <li><span class="ctrl-type">RangeControl ×3</span><span class="ctrl-desc"><b>Elementos visibles</b> — desktop / tablet / mobile</span></li>
+        <li><span class="ctrl-type">ToggleControl + RangeControl</span><span class="ctrl-desc"><b>Autoplay</b> y velocidad</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Previsualiza docentes reales según filtros usando <code>useSelect</code> + <code>core-data</code></li>
+        <li>Skeleton de carga mientras responde la consulta</li>
+        <li>Carrusel no interactivo en el editor (scroll horizontal simple, flechas deshabilitadas)</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">render.php</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque dinámico: <b>save()</b> retorna null</li>
+        <li>Ejecuta <code>WP_Query</code> con los atributos y arma el markup + data-attributes que consume el script de carrusel</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Filtro interactivo por área/especialidad sobre el carrusel</li>
+        <li>Modal con perfil completo del docente sin salir de la página</li>
+        <li>Vista de cuadrícula alternativa (grid en vez de carrusel)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 11 TESTIMONIOS ============ -->
+  <section class="block" id="testimonios-carrusel">
+    <div class="block-head">
+      <div class="idx">11</div>
+      <div>
+        <h2>Testimonios (carrusel)</h2>
+        <div class="badges"><span class="badge dynamic">Dinámico</span><span class="tag">Query loop</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>testimonios.png</code> — columna estática de introducción + carrusel de una tarjeta por vez, alimentado por CPT "Testimonio".</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="testimonios.png" target="_blank" rel="noopener"><img src="testimonios.png" alt="Captura original: testimonios carrusel" loading="lazy"></a><figcaption>testimonios.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-col"><span class="wf-num">1</span><div class="wf-title-line w2"></div><div class="wf-title-line w1"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+          <div class="wf-col" style="flex:1.3;text-align:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px">
+            <span class="wf-num">2</span>
+            <div class="wf-avatar" style="margin:0 auto 8px"></div>
+            <div class="wf-line md" style="margin:0 auto 4px"></div>
+            <div class="wf-line sh" style="margin:0 auto"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Columna izquierda estática: heading + descripción</li>
+          <li><span class="n">2</span>Tarjeta de testimonio (avatar, cita en itálica, nombre del autor) + flechas + paginación por puntos</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/testimonios-carrusel</code></span></div>
+        <div class="row"><span class="k">Fuente</span><span class="v">WP_Query sobre CPT "Testimonio"</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-format-quote</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>testimonios-carrusel</b>
+          <ul>
+            <li><b>columna-intro</b> <span class="note">titulo + descripcion, estático</span></li>
+            <li><b>carrusel</b>
+              <ul>
+                <li><b>tarjeta-testimonio</b> <span class="note">× N, generadas por WP_Query</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>titulo, descripcion</td><td>rich-text</td><td>—</td><td>Columna izquierda estática</td></tr>
+        <tr><td>numeroItems</td><td>number</td><td>10</td><td>Cuántos testimonios traer</td></tr>
+        <tr><td>taxonomiaFiltro</td><td>string</td><td>—</td><td>Filtro por programa/facultad</td></tr>
+        <tr><td>autoplay, velocidadAutoplay</td><td>boolean / number</td><td>false / 5000</td><td>Reproducción automática</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">QueryControls</span><span class="ctrl-desc">Igual patrón que Docentes (09): orden, cantidad, filtro por taxonomía</span></li>
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Autoplay</b> + velocidad</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Previsualiza la primera tarjeta con datos reales vía <code>core-data</code></li>
+        <li>Paginación por puntos clicable en el editor solo a modo de previsualización (no persiste)</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">render.php</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque dinámico: <b>save()</b> retorna null; arma el HTML + data-attributes para el carrusel frontend</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Video-testimonios (reemplazar la cita por un clip corto)</li>
+        <li>Filtro visible por programa/facultad para el usuario final</li>
+        <li>Rating opcional junto al testimonio</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 12 VIDEO + CONTENIDO ============ -->
+  <section class="block" id="video-contenido">
+    <div class="block-head">
+      <div class="idx">12</div>
+      <div>
+        <h2>Prácticas (video + contenido)</h2>
+        <div class="badges"><span class="badge static">Estático</span><span class="tag">Editorial multimedia</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>practicas.png</code> — variante del bloque 07 con video en lugar de imagen y subtítulo en itálica.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia</summary>
+      <div class="ref-imgs">
+        <figure><a href="practicas.png" target="_blank" rel="noopener"><img src="practicas.png" alt="Captura original: prácticas video + contenido" loading="lazy"></a><figcaption>practicas.png</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row" style="background:#eceef2;padding:12px;border-radius:8px">
+          <div class="wf-col wf-img wf-zone" style="min-height:100px;position:relative"><span class="wf-num">1</span><span style="font-size:18px">▶</span></div>
+          <div class="wf-col" style="flex:1.2">
+            <div class="wf-zone"><span class="wf-num">2</span><div class="wf-title-line w1"></div><div class="wf-line sh" style="font-style:italic"></div></div>
+            <div class="wf-zone"><span class="wf-num">3</span><div class="wf-line lg"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone"><span class="wf-num">4</span><span class="wf-pill" style="background:#3a3d44">Conoce más información aquí</span></div>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Video con overlay de reproducción (oEmbed o autoalojado)</li>
+          <li><span class="n">2</span>Título + subtítulo en itálica</li>
+          <li><span class="n">3</span>Párrafo de contenido (RichText)</li>
+          <li><span class="n">4</span>Botón CTA</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/video-contenido</code></span></div>
+        <div class="row"><span class="k">Relación</span><span class="v">Variante del bloque 06 (contenido-imagen)</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-video-alt3</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>video-contenido</b>
+          <ul>
+            <li><b>media-video</b> <span class="note">oEmbed o autoalojado + poster</span></li>
+            <li><b>titulo</b></li>
+            <li><b>subtitulo</b> <span class="note">itálica</span></li>
+            <li><b>contenido</b> <span class="note">RichText</span></li>
+            <li><b>boton-cta</b></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>titulo, subtitulo</td><td>rich-text</td><td>—</td><td>Subtítulo forzado en itálica</td></tr>
+        <tr><td>videoUrl</td><td>string</td><td>—</td><td>URL oEmbed (YouTube/Vimeo)</td></tr>
+        <tr><td>videoId</td><td>number</td><td>—</td><td>Media autoalojada, alternativa a videoUrl</td></tr>
+        <tr><td>posterId</td><td>number</td><td>—</td><td>Miniatura del video</td></tr>
+        <tr><td>contenido</td><td>rich-text</td><td>—</td><td>Párrafo principal</td></tr>
+        <tr><td>botonCta</td><td>object</td><td>—</td><td>{ texto, url }</td></tr>
+        <tr><td>colorFondo</td><td>string</td><td>#E8E8E8</td><td>Fondo de la sección</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Fuente de video</b> — URL (oEmbed) o archivo (MediaUpload)</span></li>
+        <li><span class="ctrl-type">MediaUpload</span><span class="ctrl-desc">Miniatura / poster</span></li>
+        <li><span class="ctrl-type">TextControl</span><span class="ctrl-desc"><b>Botón</b> — texto y enlace</span></li>
+        <li><span class="ctrl-type">PanelColorSettings</span><span class="ctrl-desc">Color de fondo</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Previsualiza el embed mediante <code>SandBox</code> de <code>@wordpress/block-editor</code>, sin reproducirlo (overlay play no funcional)</li>
+        <li>RichText del subtítulo con <code>allowedFormats</code> restringido a itálica</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> — salida en el frontend</h3>
+      <ul>
+        <li>Bloque estático: guarda un <code>&lt;figure&gt;</code> con <code>data-video-url</code>; el reproductor real se activa con lazy-load al hacer click en el ícono play</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Galería con varios testimonios en video (carrusel)</li>
+        <li>Autoplay en loop mudo como variante "hero video"</li>
+        <li>Subtítulos/transcripción accesible (WebVTT)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 13 PRESENTACION DE PROGRAMA ============ -->
+  <section class="block" id="presentacion-programa">
+    <div class="block-head">
+      <div class="idx">13</div>
+      <div>
+        <h2>Presentación de programa</h2>
+        <div class="badges"><span class="badge hybrid">Híbrido</span><span class="tag">Composición / layout flexible</span></div>
+      </div>
+    </div>
+    <div class="source-note">Basado en <code>Body.png</code> — 3 variantes observadas según el tipo de programa (pregrado/posgrado con formulario y beca, posgrado con ficha normativa, curso corto sin formulario ni video). Se modela como bloque contenedor con módulos opcionales.</div>
+
+    <details class="ref-block" open>
+      <summary>Ver captura original de referencia (3 variantes)</summary>
+      <div class="ref-imgs">
+        <figure><a href="Body.png" target="_blank" rel="noopener"><img src="Body.png" alt="Captura original: presentación de programa, 3 variantes" loading="lazy"></a><figcaption>Body.png (contiene las 3 variantes)</figcaption></figure>
+      </div>
+    </details>
+
+    <div class="top-grid">
+      <div class="wf">
+        <div class="wf-row">
+          <div class="wf-col" style="flex:1.5">
+            <div class="wf-zone wf-img" style="min-height:60px"><span class="wf-num">1</span>VIDEO</div>
+            <div class="wf-zone" style="margin-top:8px"><span class="wf-num">2</span><div class="wf-title-line w1"></div><div class="wf-line lg"></div><div class="wf-line md"></div></div>
+            <div class="wf-zone"><span class="wf-num">3</span><div class="wf-line sh"></div><div class="wf-line sh"></div></div>
+            <div class="wf-zone"><span class="wf-num">4</span><span class="wf-pill" style="background:#3a3d44">Conoce más aquí</span></div>
+            <div class="wf-zone"><span class="wf-num">5</span><div class="wf-line md"></div><div class="wf-line sh"></div><div class="wf-line sh"></div></div>
+          </div>
+          <div class="wf-col" style="flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px">
+            <span class="wf-num">6</span>
+            <div class="wf-title-line w1"></div>
+            <div class="wf-line lg"></div><div class="wf-line lg"></div><div class="wf-line md"></div>
+            <span class="wf-pill" style="margin-top:6px">Enviar</span>
+          </div>
+        </div>
+        <div class="legend">
+          <li><span class="n">1</span>Módulo opcional — video introductorio</li>
+          <li><span class="n">2</span>"Presentación" (heading + RichText) + logos de acreditación (opcional)</li>
+          <li><span class="n">3</span>Módulo opcional — "Costo y financiación" (costo inscripción / valor matrícula)</li>
+          <li><span class="n">4</span>Módulo opcional — "Beca Soy Imparable" (texto + CTA)</li>
+          <li><span class="n">5</span>Módulo opcional — "Requisitos de inscripción" (lista) o, en la variante curso corto, "Objetivo / Dirigido a / Metodología / Apoyo financiero"</li>
+          <li><span class="n">6</span>Sidebar sticky opcional — formulario "¿Quieres recibir más información?" y/o ficha técnica (Título otorgado, SNIES, Créditos, Año)</li>
+        </div>
+      </div>
+      <div class="facts">
+        <h4>Datos clave</h4>
+        <div class="row"><span class="k">Namespace</span><span class="v"><code>facultad/presentacion-programa</code></span></div>
+        <div class="row"><span class="k">Tipo</span><span class="v">Contenedor InnerBlocks, allowedBlocks curado</span></div>
+        <div class="row"><span class="k">Variantes</span><span class="v">Pregrado / posgrado / diplomado / curso corto</span></div>
+        <div class="row"><span class="k">Ícono sugerido</span><span class="v"><code>dashicons-layout</code></span></div>
+      </div>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-structure)">
+      <h3>Estructura del bloque</h3>
+      <ul class="tree">
+        <li><b>presentacion-programa</b>
+          <ul>
+            <li><b>columna-principal</b> <span class="note">InnerBlocks, módulos activables</span>
+              <ul>
+                <li><b>encabezado-editorial</b> <span class="note">opcional, itálica+negrita</span></li>
+                <li><b>video-intro</b> <span class="note">opcional</span></li>
+                <li><b>presentacion</b> <span class="note">heading + RichText</span></li>
+                <li><b>logos-acreditacion</b> <span class="note">opcional, repetidor</span></li>
+                <li><b>ficha-tecnica-programa</b> <span class="note">opcional, reutilizable inline o en sidebar</span></li>
+                <li><b>costo-financiacion</b> <span class="note">opcional</span></li>
+                <li><b>beca-cta</b> <span class="note">opcional</span></li>
+                <li><b>requisitos-inscripcion</b> <span class="note">opcional</span></li>
+                <li><b>objetivo / dirigido-a / metodologia</b> <span class="note">opcional — variante curso corto</span></li>
+                <li><b>apoyo-financiero</b> <span class="note">opcional</span></li>
+              </ul>
+            </li>
+            <li><b>sidebar-sticky</b> <span class="note">condicional</span>
+              <ul>
+                <li><b>formulario-contacto</b> <span class="note">opcional, dinámico</span></li>
+                <li><b>ficha-tecnica-programa</b> <span class="note">variante sidebar</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-attrs)">
+      <h3>Attributes</h3>
+      <table class="attr-table">
+        <tr><th>Nombre</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr>
+        <tr><td>tipoPrograma</td><td>string enum</td><td>'pregrado'</td><td>'pregrado' | 'posgrado' | 'diplomado' | 'curso-corto' — aplica un patrón inicial de módulos</td></tr>
+        <tr><td>modulosActivos</td><td>array&lt;string&gt;</td><td>—</td><td>Qué secciones opcionales están activas</td></tr>
+        <tr><td>mostrarSidebar</td><td>boolean</td><td>true</td><td>Activa la columna lateral sticky</td></tr>
+        <tr><td>mostrarFormulario</td><td>boolean</td><td>true</td><td>Formulario de contacto dentro del sidebar</td></tr>
+      </table>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-inspector)">
+      <h3>Inspector Controls</h3>
+      <ul class="ctrl-list">
+        <li><span class="ctrl-type">SelectControl</span><span class="ctrl-desc"><b>Tipo de programa</b> — aplica un Block Pattern predefinido al insertar</span></li>
+        <li><span class="ctrl-type">ToggleControl × N</span><span class="ctrl-desc"><b>Módulos de contenido</b> — uno por sección opcional (video, acreditaciones, ficha técnica, costo, beca, requisitos, objetivo/dirigido a/metodología, apoyo financiero)</span></li>
+        <li><span class="ctrl-type">ToggleControl</span><span class="ctrl-desc"><b>Mostrar formulario de contacto</b> (sidebar)</span></li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-edit)">
+      <h3><span class="fname">edit.js</span> — comportamiento en el editor</h3>
+      <ul>
+        <li>Al cambiar <b>tipoPrograma</b> por primera vez, aplica un Block Pattern distinto con los módulos típicos de esa modalidad</li>
+        <li>Cada módulo activo/inactivo se refleja mostrando u ocultando su InnerBlock correspondiente, sin borrar contenido ya escrito</li>
+        <li>El sidebar sticky se simula en el editor con <code>position: sticky</code> dentro del iframe del editor</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-save)">
+      <h3><span class="fname">save.js</span> / <span class="fname">render.php</span></h3>
+      <ul>
+        <li>El contenedor padre es estático y serializa <code>InnerBlocks.Content</code></li>
+        <li>El hijo <b>formulario-contacto</b> es un bloque dinámico embebido (ej. integración con CRM) que sí usa <code>render.php</code>; el resto de módulos son estáticos</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="--p-color:var(--p-variant)">
+      <h3>Variaciones futuras</h3>
+      <ul>
+        <li>Plantillas predefinidas por facultad (Derecho, Empresas, Turismo) con textos legales distintos</li>
+        <li>A/B testing de la posición y orden de campos del formulario</li>
+        <li>Versión "resumen" mediante Block Variations para tarjetas de listado de programas</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var links = document.querySelectorAll('.sidebar a');
+  var sections = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var current = 0;
+    sections.forEach(function(s, i){ if(s && s.offsetTop <= y) current = i; });
+    links.forEach(function(a, i){ a.style.background = i === current ? '#25272f' : ''; a.style.color = i === current ? '#fff' : ''; });
+  }
+  document.addEventListener('scroll', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>
